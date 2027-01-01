@@ -9,6 +9,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Mobile Bottom Dock -->
+  <nav id="mobile-dock" aria-label="Mobile quick navigation" class="mobile-dock md:hidden fixed bottom-3 left-3 right-3 z-40 bg-ivory/92 backdrop-blur-xl border border-parchment/90 rounded-3xl shadow-lift px-2 pt-1.5">
+    <div class="grid grid-cols-5 items-center gap-1">
+      <a href="#top" data-dock-target="top" class="dock-item active relative flex flex-col items-center justify-center py-2 rounded-2xl text-[10px] font-medium text-inkMuted transition">
+        <i data-lucide="home" class="w-4 h-4 mb-0.5"></i>
+        <span>Home</span>
+        <span class="dock-dot opacity-0 scale-50 transition w-1 h-1 rounded-full bg-gold mt-0.5"></span>
+      </a>
+      <a href="#shop" data-dock-target="shop" class="dock-item relative flex flex-col items-center justify-center py-2 rounded-2xl text-[10px] font-medium text-inkMuted transition">
+        <i data-lucide="sparkles" class="w-4 h-4 mb-0.5"></i>
+        <span>Shop</span>
+        <span class="dock-dot opacity-0 scale-50 transition w-1 h-1 rounded-full bg-gold mt-0.5"></span>
+      </a>
+      <a href="#custom-studio" data-dock-target="custom-studio" class="dock-item relative flex flex-col items-center justify-center -mt-4">
+        <span class="w-12 h-12 rounded-full bg-ink text-ivory shadow-lift border-4 border-ivory flex items-center justify-center active:scale-95 transition">
+          <i data-lucide="feather" class="w-5 h-5 text-goldSoft"></i>
+        </span>
+        <span class="text-[10px] font-medium text-ink mt-0.5">Custom</span>
+      </a>
+      <button id="dock-wishlist-btn" type="button" class="dock-item relative flex flex-col items-center justify-center py-2 rounded-2xl text-[10px] font-medium text-inkMuted transition">
+        <span class="relative">
+          <i data-lucide="heart" class="w-4 h-4 mb-0.5"></i>
+          <span id="dock-wishlist-badge" class="hidden absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-roseDust text-white text-[9px] font-semibold flex items-center justify-center">0</span>
+        </span>
+        <span>Saved</span>
+        <span class="dock-dot opacity-0 scale-50 transition w-1 h-1 rounded-full bg-gold mt-0.5"></span>
+      </button>
+      <button id="dock-bag-btn" type="button" class="dock-item relative flex flex-col items-center justify-center py-2 rounded-2xl text-[10px] font-medium text-inkMuted transition">
+        <span class="relative">
+          <i data-lucide="shopping-bag" class="w-4 h-4 mb-0.5"></i>
+          <span id="dock-bag-badge" class="min-w-[15px] h-[15px] px-1 rounded-full bg-gold text-white text-[9px] font-semibold flex items-center justify-center absolute -top-1.5 -right-2.5">0</span>
+        </span>
+        <span>Bag</span>
+        <span class="dock-dot opacity-0 scale-50 transition w-1 h-1 rounded-full bg-gold mt-0.5"></span>
+      </button>
+    </div>
+  </nav>
+
   <script>
     tailwind.config = {
       theme: {
@@ -78,9 +116,143 @@
         0 14px 32px -12px rgba(44, 34, 32, 0.18),
         inset 0 0 0 1px rgba(184, 146, 90, 0.22);
     }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #C99696 0%, #B8925A 55%, #627664 100%);
+      transition: width 0.08s linear;
+    }
+
+    /* Ambient Float & Shimmer Motion */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes driftBlob {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -14px) scale(1.06); }
+    }
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    .animate-float { animation: floatSlow 5.2s ease-in-out infinite; }
+    .animate-blob { animation: driftBlob 11s ease-in-out infinite; }
+    .animate-blob-delay { animation: driftBlob 13s ease-in-out infinite reverse; }
+    .hero-enter { opacity: 0; animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .hero-d1 { animation-delay: 0.08s; }
+    .hero-d2 { animation-delay: 0.18s; }
+    .hero-d3 { animation-delay: 0.28s; }
+    .hero-d4 { animation-delay: 0.38s; }
+    .badge-pop { animation: badgePop 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Interactive Button Shine */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+    .btn-shine:hover::after {
+      animation: shimmerSweep 0.75s ease-out;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.95) translateY(18px);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+    .is-visible {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* Smooth Header Elevation on Scroll */
+    header.scrolled {
+      box-shadow: 0 10px 28px -14px rgba(44, 34, 32, 0.14);
+      background-color: rgba(250, 246, 241, 0.96);
+    }
+
+    /* Smooth Mobile Bottom Dock */
+    .mobile-dock {
+      padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+    }
+    .dock-item.active {
+      color: #2C2220;
+      background-color: #F3ECE3;
+    }
+    .dock-item.active .dock-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .reveal-left, .reveal-right, .reveal-scale, .hero-enter {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="antialiased selection:bg-blush selection:text-ink">
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Announcement Bar -->
   <div class="bg-ink text-ivory text-xs tracking-wide py-2 px-4 text-center">
@@ -90,7 +262,7 @@
   </div>
 
   <!-- Sticky Header -->
-  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-parchment/80">
+  <header id="site-header" class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-parchment/80 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Brand -->
       <a href="#top" class="flex items-center gap-2.5 group shrink-0">
@@ -147,31 +319,31 @@
   <main id="top">
     <!-- Hero Section -->
     <section class="relative overflow-hidden soft-dots">
-      <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blushSoft/90 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-sage/60 blur-3xl pointer-events-none"></div>
+      <div class="animate-blob absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blushSoft/90 blur-3xl pointer-events-none"></div>
+      <div class="animate-blob-delay absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-sage/60 blur-3xl pointer-events-none"></div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Copy -->
           <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-parchment text-xs font-medium text-inkMuted shadow-sm">
+            <div class="hero-enter inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-parchment text-xs font-medium text-inkMuted shadow-sm">
               <span class="w-2 h-2 rounded-full bg-roseDust"></span>
               Calligraphy, Art Prints, Gifts &amp; More
             </div>
 
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] tracking-tight text-ink">
+            <h1 class="hero-enter hero-d1 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] tracking-tight text-ink">
               Where ink meets
               <span class="italic text-gold">elegance</span>
               &amp; a touch of
               <span class="font-script text-roseDust font-semibold block sm:inline mt-1 sm:mt-0">cute charm.</span>
             </h1>
 
-            <p class="text-sm sm:text-base text-inkMuted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            <p class="hero-enter hero-d2 text-sm sm:text-base text-inkMuted max-w-xl mx-auto lg:mx-0 leading-relaxed">
               Welcome to <strong class="font-medium text-ink">Qalam by Naima</strong> — a cozy creative studio rooted in Arabic, Urdu, and English calligraphy, expanding gracefully into hand-painted bookmarks, framed prints, custom hampers, wax-sealed notes, and workshops.
             </p>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
-              <a href="#shop" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-ink/90 transition shadow-soft inline-flex items-center justify-center gap-2">
+            <div class="hero-enter hero-d3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+              <a href="#shop" class="btn-shine w-full sm:w-auto px-7 py-3.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-ink/90 hover:-translate-y-0.5 transition shadow-soft inline-flex items-center justify-center gap-2">
                 <span>Explore the Studio</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </a>
@@ -182,7 +354,7 @@
             </div>
 
             <!-- Subtle Studio Stats -->
-            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-4 border-t border-parchment/80">
+            <div class="hero-enter hero-d4 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-4 border-t border-parchment/80">
               <div>
                 <p class="font-serif text-2xl font-semibold text-ink">100%</p>
                 <p class="text-xs text-inkMuted">Hand-finished</p>
@@ -200,7 +372,7 @@
 
           <!-- Visual -->
           <div class="lg:col-span-6 relative">
-            <div class="relative mx-auto max-w-xl">
+            <div id="hero-visual" class="hero-enter hero-d2 relative mx-auto max-w-xl transition-transform duration-300 ease-out">
               <div class="p-3 bg-white/85 rounded-[34px] border border-parchment shadow-lift">
                 <img
                   src="./assets/hero.jpg"
@@ -209,7 +381,7 @@
                 />
               </div>
               <!-- Floating Badge -->
-              <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-6 bg-white/95 backdrop-blur-md border border-parchment rounded-2xl px-4 py-3 shadow-soft">
+              <div class="animate-float hidden sm:flex items-center gap-3 absolute -bottom-5 -left-6 bg-white/95 backdrop-blur-md border border-parchment rounded-2xl px-4 py-3 shadow-soft">
                 <span class="w-10 h-10 rounded-full bg-goldSoft flex items-center justify-center text-gold shrink-0">
                   <i data-lucide="feather" class="w-5 h-5"></i>
                 </span>
@@ -227,14 +399,14 @@
     <!-- Collections -->
     <section id="collections" class="py-16 sm:py-20 bg-cream/60 border-y border-parchment/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12 space-y-2.5">
           <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Curated Lines</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Little corners of the studio</h2>
           <p class="text-sm text-inkMuted">Tap any collection to filter the shop below and discover handmade keepsakes.</p>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <button type="button" data-collection="Calligraphy" class="collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
+          <button type="button" data-collection="Calligraphy" style="--delay:0ms" class="reveal-scale collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
             <div class="overflow-hidden arch-frame aspect-[4/5] bg-cream mb-4">
               <img src="./assets/hero.jpg" alt="Calligraphy Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
@@ -244,7 +416,7 @@
             </div>
           </button>
 
-          <button type="button" data-collection="Art Prints" class="collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
+          <button type="button" data-collection="Art Prints" style="--delay:90ms" class="reveal-scale collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
             <div class="overflow-hidden arch-frame aspect-[4/5] bg-cream mb-4">
               <img src="./assets/framed-print.jpg" alt="Framed Art Prints Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
@@ -254,7 +426,7 @@
             </div>
           </button>
 
-          <button type="button" data-collection="Bookmarks" class="collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
+          <button type="button" data-collection="Bookmarks" style="--delay:180ms" class="reveal-scale collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
             <div class="overflow-hidden arch-frame aspect-[4/5] bg-cream mb-4">
               <img src="./assets/bookmarks.jpg" alt="Hand-Painted Bookmarks Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
@@ -264,7 +436,7 @@
             </div>
           </button>
 
-          <button type="button" data-collection="Hampers & Gifts" class="collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
+          <button type="button" data-collection="Hampers & Gifts" style="--delay:270ms" class="reveal-scale collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
             <div class="overflow-hidden arch-frame aspect-[4/5] bg-cream mb-4">
               <img src="./assets/hamper.jpg" alt="Gift Hampers and Wax-Sealed Notes Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             </div>
@@ -280,7 +452,7 @@
     <!-- Shop -->
     <section id="shop" class="py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div class="space-y-2">
             <p class="text-xs uppercase tracking-[0.2em] text-roseDust font-medium">The Studio Shop</p>
             <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Handpicked keepsakes</h2>
@@ -309,7 +481,7 @@
         </div>
 
         <!-- Category Pills -->
-        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+        <div id="category-filters" class="reveal flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6" style="--delay:80ms">
           <button type="button" data-category="All" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-ink text-ivory">All</button>
           <button type="button" data-category="Calligraphy" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white border border-parchment text-inkMuted hover:text-ink">Calligraphy</button>
           <button type="button" data-category="Art Prints" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white border border-parchment text-inkMuted hover:text-ink">Art Prints</button>
@@ -335,7 +507,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Live Preview Card -->
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-5 reveal-left">
             <div class="bg-white/70 rounded-[32px] p-6 sm:p-8 border border-parchment shadow-soft">
               <p class="text-[11px] uppercase tracking-[0.2em] text-inkMuted text-center mb-5">Live Keepsake Preview</p>
 
@@ -358,7 +530,7 @@
           </div>
 
           <!-- Controls -->
-          <div class="lg:col-span-7 space-y-6">
+          <div class="lg:col-span-7 space-y-6 reveal-right" style="--delay:100ms">
             <div class="space-y-2">
               <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Custom Studio</p>
               <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Personalize a piece just for you</h2>
@@ -429,7 +601,7 @@
                 </div>
               </label>
 
-              <button id="add-custom-btn" type="button" class="w-full py-3.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-ink/90 transition shadow-soft inline-flex items-center justify-center gap-2">
+              <button id="add-custom-btn" type="button" class="btn-shine w-full py-3.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-ink/90 hover:-translate-y-0.5 transition shadow-soft inline-flex items-center justify-center gap-2">
                 <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                 <span id="add-custom-label">Add Custom Piece to Bag — ₹850</span>
               </button>
@@ -443,7 +615,7 @@
     <section id="about" class="py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div class="lg:col-span-6">
+          <div class="lg:col-span-6 reveal-left">
             <div class="p-3 bg-white rounded-[34px] border border-parchment shadow-soft">
               <img
                 src="./assets/workshop.jpg"
@@ -452,7 +624,7 @@
               />
             </div>
           </div>
-          <div class="lg:col-span-6 space-y-5">
+          <div class="lg:col-span-6 space-y-5 reveal-right" style="--delay:120ms">
             <p class="text-xs uppercase tracking-[0.2em] text-sageDeep font-medium">Our Story</p>
             <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">
               Slow lettering for moments worth keeping
@@ -489,7 +661,7 @@
     <!-- FAQ -->
     <section id="faq" class="py-16 sm:py-20 bg-cream/60 border-t border-parchment/70">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center space-y-2 mb-10">
+        <div class="reveal text-center space-y-2 mb-10">
           <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Good to Know</p>
           <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Frequently asked questions</h2>
         </div>
@@ -499,7 +671,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-ink text-ivory pt-14 pb-10">
+  <footer class="bg-ink text-ivory pt-14 pb-28 md:pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <div class="md:col-span-5 space-y-4">
@@ -659,7 +831,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 transition-all duration-300">
+  <div id="toast" class="pointer-events-none fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 transition-all duration-300">
     <div class="px-5 py-2.5 rounded-full bg-ink text-ivory text-xs font-medium shadow-lift flex items-center gap-2 whitespace-nowrap">
       <span class="w-2 h-2 rounded-full bg-gold"></span>
       <span id="toast-msg">Added to bag</span>
@@ -883,10 +1055,10 @@
       }
       empty.classList.add("hidden");
 
-      grid.innerHTML = list.map((p) => {
+      grid.innerHTML = list.map((p, idx) => {
         const saved = state.wishlist.includes(p.id);
         return `
-          <article class="group bg-white rounded-3xl border border-parchment/80 overflow-hidden shadow-card hover:shadow-lift transition duration-300 flex flex-col">
+          <article style="--delay:${(idx % 4) * 70}ms" class="reveal is-visible group bg-white rounded-3xl border border-parchment/80 overflow-hidden shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300 flex flex-col">
             <div class="relative aspect-[4/5] bg-cream overflow-hidden">
               <img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer quickview-trigger" data-id="${p.id}" />
               ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-parchment text-[10px] font-medium uppercase tracking-wider text-ink">${escapeHtml(p.badge)}</span>` : ""}
@@ -948,6 +1120,7 @@
       }
       saveState();
       renderBag();
+      trackEvent("add_to_bag", { item: item.title, price: item.price });
       showToast(`${item.title} added to bag`);
     }
 
@@ -959,6 +1132,9 @@
 
       badge.textContent = count;
       badge.classList.toggle("hidden", count === 0);
+      const dockWish = document.getElementById("dock-wishlist-badge");
+      if (dockWish) { dockWish.textContent = count; dockWish.classList.toggle("hidden", count === 0); }
+      pulseBadge(badge); pulseBadge(dockWish);
       countText.textContent = `${count} ${count === 1 ? "item" : "items"} saved`;
 
       if (count === 0) {
@@ -1001,7 +1177,11 @@
 
     function renderBag() {
       const totalQty = state.bag.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("bag-badge").textContent = totalQty;
+      const bagBadge = document.getElementById("bag-badge");
+      bagBadge.textContent = totalQty;
+      const dockBag = document.getElementById("dock-bag-badge");
+      if (dockBag) dockBag.textContent = totalQty;
+      pulseBadge(bagBadge); pulseBadge(dockBag);
       document.getElementById("bag-count-text").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"}`;
 
       const container = document.getElementById("bag-items");
@@ -1156,7 +1336,7 @@
     function renderFaq() {
       const container = document.getElementById("faq-list");
       container.innerHTML = FAQS.map((f, idx) => `
-        <div class="bg-white rounded-2xl border border-parchment overflow-hidden shadow-sm">
+        <div style="--delay:${idx * 65}ms" class="reveal bg-white rounded-2xl border border-parchment overflow-hidden shadow-sm">
           <button type="button" data-faq="${idx}" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-cream/40 transition">
             <span class="font-serif text-xl font-medium text-ink">${escapeHtml(f.q)}</span>
             <i data-lucide="chevron-down" class="w-4 h-4 text-inkMuted shrink-0 transition-transform duration-200" id="faq-icon-${idx}"></i>
@@ -1379,6 +1559,71 @@
       });
     }
 
+
+    function pulseBadge(el) {
+      if (!el) return;
+      el.classList.remove("badge-pop");
+      void el.offsetWidth;
+      el.classList.add("badge-pop");
+    }
+
+    function initScrollMotion() {
+      const revealEls = document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      const progressBar = document.getElementById("scroll-progress");
+      const header = document.getElementById("site-header");
+      const heroVisual = document.getElementById("hero-visual");
+      const dockLinks = document.querySelectorAll("#mobile-dock a[data-dock-target]");
+      const sections = ["top", "shop", "custom-studio"].map((id) => document.getElementById(id)).filter(Boolean);
+
+      const onScroll = () => {
+        const y = window.scrollY || window.pageYOffset;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        if (progressBar) progressBar.style.width = Math.min(100, (y / max) * 100) + "%";
+        if (header) header.classList.toggle("scrolled", y > 24);
+        if (heroVisual && window.innerWidth >= 768) {
+          heroVisual.style.transform = `translateY(${Math.min(28, y * 0.055)}px)`;
+        }
+        let activeId = "top";
+        sections.forEach((sec) => {
+          if (y >= sec.offsetTop - 220) activeId = sec.id;
+        });
+        dockLinks.forEach((link) => {
+          link.classList.toggle("active", link.dataset.dockTarget === activeId);
+        });
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
+    function bindDockEvents() {
+      const dockWish = document.getElementById("dock-wishlist-btn");
+      const dockBag = document.getElementById("dock-bag-btn");
+      if (dockWish) dockWish.addEventListener("click", () => openDrawer("wishlist-drawer"));
+      if (dockBag) dockBag.addEventListener("click", () => openDrawer("bag-drawer"));
+    }
+
+    // Track gentle interaction events with Vercel Web Analytics when deployed
+    function trackEvent(name, props) {
+      try {
+        if (typeof window.va === "function") window.va("event", { name, ...props });
+      } catch {}
+    }
+
     document.getElementById("year").textContent = new Date().getFullYear();
     renderProducts();
     renderWishlist();
@@ -1386,6 +1631,8 @@
     updateCustomPreview();
     renderFaq();
     bindEvents();
+    bindDockEvents();
+    initScrollMotion();
     refreshIcons();
   </script>
 </body>

@@ -1,0 +1,9 @@
+{
+  "name": "qalam-by-naima",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Qalam by Naima — Calligraphy, Keepsakes & Little Joys",
+  "dependencies": {
+    "@vercel/analytics": "^1.5.0"
+  }
+}

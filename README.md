@@ -1,28 +1,17 @@
 # Qalam by Naima — Calligraphy, Keepsakes & Little Joys
 
-A static, zero-build storefront for **Qalam by Naima**, featuring interactive category filtering, search, wishlist drawer, shopping bag with promo code (`QALAM10`), live Custom Studio keepsake customizer, FAQ accordion, and copy-ready order inquiry summaries.
+A mobile-friendly static storefront featuring scroll reveal animations, subtle ambient motion, a floating mobile bottom dock, interactive Custom Studio, wishlist & bag drawers (`QALAM10`), and **Vercel Web Analytics** enabled.
 
-## Project Structure
+## What's Inside
 
-- `index.html` — Complete storefront (Tailwind CSS CDN, Lucide icons, Google Fonts, inline JS)
+- `index.html` — Complete storefront with **Vercel Web Analytics** (`/_vercel/insights/script.js`)
+- `package.json` — Declares `@vercel/analytics` (if you later run `npm i @vercel/analytics`)
 - `assets/` — Optimized studio photography (`hero.jpg`, `framed-print.jpg`, `bookmarks.jpg`, `hamper.jpg`, `workshop.jpg`)
-- `vercel.json` — Static hosting configuration for Vercel
+- `vercel.json` — Clean static hosting config for Vercel
 
-## Deploy to GitHub & Vercel
+## Enable Vercel Web Analytics & Deploy
 
-1. **Create a GitHub repository** at https://github.com/new (e.g. `qalam-by-naima`).
-2. **Upload files or push via Git:**
-   - Web UI: Click **Add file → Upload files**, upload `index.html`, `vercel.json`, `README.md`, and the `assets/` folder, then click **Commit changes**.
-   - Or Git CLI from this unzipped folder:
-     ```bash
-     git init
-     git add .
-     git commit -m "Initial Qalam by Naima storefront"
-     git branch -M main
-     git remote add origin https://github.com/<your-username>/<repo-name>.git
-     git push -u origin main
-     ```
-3. **Import into Vercel** at https://vercel.com/new:
-   - Select your GitHub repository and click **Import**.
-   - Leave **Framework Preset** as **Other** (no build command needed).
-   - Click **Deploy**.
+1. Upload this folder to a GitHub repository (or push via Git).
+2. Import the repo in **Vercel** (`Framework Preset: Other`, no build command needed) and click **Deploy**.
+3. Open your project in **Vercel Dashboard → Analytics → Enable**.
+4. Because `index.html` already includes the official Vercel Web Analytics script and `trackEvent()` calls, page views and `add_to_bag` events start tracking automatically after your next deploy!
