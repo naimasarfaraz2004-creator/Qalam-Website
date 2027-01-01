@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qalam by Naima — Calligraphy, Keepsakes &amp; Little Joys</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F1',
+            cream: '#F3ECE3',
+            parchment: '#EAE0D2',
+            blush: '#EBCFCF',
+            blushSoft: '#F8ECEC',
+            roseDust: '#C99696',
+            sage: '#DCE5DC',
+            sageDeep: '#627664',
+            gold: '#B8925A',
+            goldSoft: '#EFE3CF',
+            ink: '#2C2220',
+            inkMuted: '#6A5B56'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(44, 34, 32, 0.10)',
+            card: '0 6px 24px -10px rgba(44, 34, 32, 0.08)',
+            lift: '0 16px 36px -12px rgba(44, 34, 32, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F1;
+      color: #2C2220;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .arch-frame {
+      border-radius: 999px 999px 28px 28px;
+    }
+    .soft-dots {
+      background-image: radial-gradient(rgba(184, 146, 90, 0.18) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .deckle-preview {
+      box-shadow:
+        0 1px 0 rgba(44, 34, 32, 0.05),
+        0 14px 32px -12px rgba(44, 34, 32, 0.18),
+        inset 0 0 0 1px rgba(184, 146, 90, 0.22);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-ink">
+
+  <!-- Announcement Bar -->
+  <div class="bg-ink text-ivory text-xs tracking-wide py-2 px-4 text-center">
+    <span>Handcrafted with ink, paper &amp; warmth</span>
+    <span class="mx-2 text-gold">&bull;</span>
+    <span>Free pan-India wrapping on orders above ₹1,500 &bull; Code <strong class="text-goldSoft font-medium">QALAM10</strong> for 10% off</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-parchment/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-full bg-blushSoft border border-blush flex items-center justify-center text-ink group-hover:bg-blush transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            <path d="M2 2l7.586 7.586"></path>
+            <circle cx="11" cy="11" r="2"></circle>
+          </svg>
+        </span>
+        <span class="leading-none">
+          <span class="font-serif text-2xl sm:text-[26px] font-semibold tracking-tight text-ink">Qalam</span>
+          <span class="font-script text-lg sm:text-xl text-roseDust ml-1">by Naima</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm text-inkMuted font-medium" aria-label="Primary navigation">
+        <a href="#collections" class="hover:text-ink transition whitespace-nowrap">Collections</a>
+        <a href="#shop" class="hover:text-ink transition whitespace-nowrap">Shop</a>
+        <a href="#custom-studio" class="hover:text-ink transition whitespace-nowrap">Custom Studio</a>
+        <a href="#about" class="hover:text-ink transition whitespace-nowrap">Our Story</a>
+        <a href="#faq" class="hover:text-ink transition whitespace-nowrap">FAQ</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="open-wishlist-btn" type="button" class="relative p-2.5 rounded-full hover:bg-cream text-ink transition" aria-label="Open saved items">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="wishlist-badge" class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-roseDust text-white text-[10px] font-semibold flex items-center justify-center">0</span>
+        </button>
+        <button id="open-bag-btn" type="button" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-ink text-ivory text-xs sm:text-sm font-medium hover:bg-ink/90 transition shadow-sm" aria-label="Open shopping bag">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="bag-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-white text-[10px] font-semibold flex items-center justify-center">0</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-full hover:bg-cream text-ink transition" aria-label="Open menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-parchment bg-ivory px-4 py-4 space-y-2 text-sm font-medium">
+      <a href="#collections" class="mobile-nav-link block py-2 px-3 rounded-xl hover:bg-cream">Collections</a>
+      <a href="#shop" class="mobile-nav-link block py-2 px-3 rounded-xl hover:bg-cream">Shop</a>
+      <a href="#custom-studio" class="mobile-nav-link block py-2 px-3 rounded-xl hover:bg-cream">Custom Studio</a>
+      <a href="#about" class="mobile-nav-link block py-2 px-3 rounded-xl hover:bg-cream">Our Story</a>
+      <a href="#faq" class="mobile-nav-link block py-2 px-3 rounded-xl hover:bg-cream">FAQ</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden soft-dots">
+      <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-blushSoft/90 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-sage/60 blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Copy -->
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-parchment text-xs font-medium text-inkMuted shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-roseDust"></span>
+              Calligraphy, Art Prints, Gifts &amp; More
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] tracking-tight text-ink">
+              Where ink meets
+              <span class="italic text-gold">elegance</span>
+              &amp; a touch of
+              <span class="font-script text-roseDust font-semibold block sm:inline mt-1 sm:mt-0">cute charm.</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-inkMuted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              Welcome to <strong class="font-medium text-ink">Qalam by Naima</strong> — a cozy creative studio rooted in Arabic, Urdu, and English calligraphy, expanding gracefully into hand-painted bookmarks, framed prints, custom hampers, wax-sealed notes, and workshops.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+              <a href="#shop" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-ink/90 transition shadow-soft inline-flex items-center justify-center gap-2">
+                <span>Explore the Studio</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#custom-studio" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-parchment text-ink text-sm font-medium hover:bg-blushSoft/70 transition inline-flex items-center justify-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+                <span>Design a Custom Piece</span>
+              </a>
+            </div>
+
+            <!-- Subtle Studio Stats -->
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-4 border-t border-parchment/80">
+              <div>
+                <p class="font-serif text-2xl font-semibold text-ink">100%</p>
+                <p class="text-xs text-inkMuted">Hand-finished</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-semibold text-ink">5+</p>
+                <p class="text-xs text-inkMuted">Creative lines</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-semibold text-ink">Pan-India</p>
+                <p class="text-xs text-inkMuted">Careful wrapping</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative mx-auto max-w-xl">
+              <div class="p-3 bg-white/85 rounded-[34px] border border-parchment shadow-lift">
+                <img
+                  src="./assets/hero.jpg"
+                  alt="Handmade calligraphy desk with wooden dip pen, gold ink, deckle-edge cotton paper, and blush wax seals"
+                  class="w-full h-auto aspect-[4/3] object-cover rounded-[26px]"
+                />
+              </div>
+              <!-- Floating Badge -->
+              <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-6 bg-white/95 backdrop-blur-md border border-parchment rounded-2xl px-4 py-3 shadow-soft">
+                <span class="w-10 h-10 rounded-full bg-goldSoft flex items-center justify-center text-gold shrink-0">
+                  <i data-lucide="feather" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <p class="text-xs font-semibold text-ink">Made to Order</p>
+                  <p class="text-[11px] text-inkMuted">3–5 days studio dispatch</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collections -->
+    <section id="collections" class="py-16 sm:py-20 bg-cream/60 border-y border-parchment/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+          <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Curated Lines</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Little corners of the studio</h2>
+          <p class="text-sm text-inkMuted">Tap any collection to filter the shop below and discover handmade keepsakes.</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <button type="button" data-collection="Calligraphy" class="collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
+            <div class="overflow-hidden arch-frame aspect-[4/5] bg-cream mb-4">
+              <img src="./assets/hero.jpg" alt="Calligraphy Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="px-2 pb-2">
+              <p class="font-serif text-xl font-medium text-ink">Calligraphy</p>
+              <p class="text-xs text-inkMuted mt-0.5">Arabic, Urdu &amp; English scripts</p>
+            </div>
+          </button>
+
+          <button type="button" data-collection="Art Prints" class="collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
+            <div class="overflow-hidden arch-frame aspect-[4/5] bg-cream mb-4">
+              <img src="./assets/framed-print.jpg" alt="Framed Art Prints Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="px-2 pb-2">
+              <p class="font-serif text-xl font-medium text-ink">Framed Prints</p>
+              <p class="text-xs text-inkMuted mt-0.5">Gold leaf &amp; cotton paper</p>
+            </div>
+          </button>
+
+          <button type="button" data-collection="Bookmarks" class="collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
+            <div class="overflow-hidden arch-frame aspect-[4/5] bg-cream mb-4">
+              <img src="./assets/bookmarks.jpg" alt="Hand-Painted Bookmarks Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="px-2 pb-2">
+              <p class="font-serif text-xl font-medium text-ink">Bookmarks</p>
+              <p class="text-xs text-inkMuted mt-0.5">Watercolor florals &amp; silk</p>
+            </div>
+          </button>
+
+          <button type="button" data-collection="Hampers & Gifts" class="collection-card group text-left bg-white rounded-3xl p-3 border border-parchment/80 shadow-card hover:shadow-lift hover:-translate-y-1 transition duration-300">
+            <div class="overflow-hidden arch-frame aspect-[4/5] bg-cream mb-4">
+              <img src="./assets/hamper.jpg" alt="Gift Hampers and Wax-Sealed Notes Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </div>
+            <div class="px-2 pb-2">
+              <p class="font-serif text-xl font-medium text-ink">Hampers &amp; Seals</p>
+              <p class="text-xs text-inkMuted mt-0.5">Gift boxes &amp; wax-sealed notes</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div class="space-y-2">
+            <p class="text-xs uppercase tracking-[0.2em] text-roseDust font-medium">The Studio Shop</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Handpicked keepsakes</h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+            <div class="relative flex-1 sm:w-60">
+              <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Search prints, hampers..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-parchment text-sm text-ink placeholder:text-inkMuted/70 focus:outline-none focus:ring-2 focus:ring-roseDust/40"
+              />
+            </div>
+            <select
+              id="sort-select"
+              aria-label="Sort products"
+              class="px-4 py-2.5 rounded-full bg-white border border-parchment text-sm text-ink focus:outline-none focus:ring-2 focus:ring-roseDust/40"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+          <button type="button" data-category="All" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-ink text-ivory">All</button>
+          <button type="button" data-category="Calligraphy" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white border border-parchment text-inkMuted hover:text-ink">Calligraphy</button>
+          <button type="button" data-category="Art Prints" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white border border-parchment text-inkMuted hover:text-ink">Art Prints</button>
+          <button type="button" data-category="Bookmarks" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white border border-parchment text-inkMuted hover:text-ink">Bookmarks</button>
+          <button type="button" data-category="Hampers & Gifts" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white border border-parchment text-inkMuted hover:text-ink">Hampers &amp; Gifts</button>
+          <button type="button" data-category="Workshops" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white border border-parchment text-inkMuted hover:text-ink">Workshops</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-cream/60 rounded-3xl border border-parchment">
+          <p class="font-serif text-2xl text-ink mb-2">Nothing matched your search</p>
+          <p class="text-sm text-inkMuted mb-5">Try clearing your filters to explore all studio creations.</p>
+          <button id="reset-filters-btn" type="button" class="px-5 py-2.5 rounded-full bg-ink text-ivory text-xs font-medium hover:bg-ink/90 transition">Show All Items</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Studio -->
+    <section id="custom-studio" class="py-16 sm:py-24 bg-blushSoft/55 border-y border-blush/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Live Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white/70 rounded-[32px] p-6 sm:p-8 border border-parchment shadow-soft">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-inkMuted text-center mb-5">Live Keepsake Preview</p>
+
+              <div id="preview-card" class="deckle-preview relative rounded-2xl bg-ivory p-8 sm:p-10 min-h-[300px] flex flex-col items-center justify-center text-center transition-all duration-300 border-2 border-transparent">
+                <span id="preview-frame-tag" class="absolute top-3.5 left-3.5 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-cream text-inkMuted border border-parchment">Deckle Cotton Paper</span>
+                <span id="preview-wax-seal" class="hidden absolute -bottom-4 -right-3 w-12 h-12 rounded-full bg-roseDust text-white shadow-md flex items-center justify-center border-2 border-ivory">
+                  <i data-lucide="flower-2" class="w-5 h-5"></i>
+                </span>
+                <p id="preview-script-label" class="text-[11px] uppercase tracking-[0.22em] text-gold mb-3">English Modern</p>
+                <p id="preview-text" class="font-script text-4xl sm:text-5xl text-ink break-words max-w-full leading-snug">Bismillah &amp; Bloom</p>
+                <div class="w-12 h-px bg-gold/50 my-4"></div>
+                <p id="preview-subtext" class="text-xs italic text-inkMuted">Hand-lettered at Qalam by Naima</p>
+              </div>
+
+              <div class="mt-6 flex items-center justify-between text-xs text-inkMuted">
+                <span>Estimated dispatch: 4–6 days</span>
+                <span id="preview-price" class="font-serif text-2xl font-semibold text-ink">₹850</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-2">
+              <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Custom Studio</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Personalize a piece just for you</h2>
+              <p class="text-sm text-inkMuted max-w-xl">Choose your script, paper medium, and ink accent — preview it live and add your custom order straight to your bag.</p>
+            </div>
+
+            <div class="space-y-5 bg-white/85 rounded-3xl p-6 sm:p-8 border border-parchment shadow-card">
+              <!-- Text Input -->
+              <div>
+                <label for="custom-text-input" class="block text-xs font-medium text-ink uppercase tracking-wider mb-2">Name, Quote or Dua</label>
+                <input
+                  id="custom-text-input"
+                  type="text"
+                  maxlength="42"
+                  value="Bismillah & Bloom"
+                  placeholder="Enter a name, date, or short phrase..."
+                  class="w-full px-4 py-3 rounded-2xl bg-ivory border border-parchment text-sm text-ink focus:outline-none focus:ring-2 focus:ring-roseDust/40"
+                />
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="custom-script-select" class="block text-xs font-medium text-ink uppercase tracking-wider mb-2">Script Style</label>
+                  <select id="custom-script-select" class="w-full px-4 py-3 rounded-2xl bg-ivory border border-parchment text-sm text-ink focus:outline-none focus:ring-2 focus:ring-roseDust/40">
+                    <option value="English Modern">English Modern</option>
+                    <option value="Arabic Calligraphy">Arabic Calligraphy</option>
+                    <option value="Urdu Nastaliq">Urdu Nastaliq</option>
+                    <option value="Copperplate Serif">Copperplate Serif</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="custom-medium-select" class="block text-xs font-medium text-ink uppercase tracking-wider mb-2">Medium</label>
+                  <select id="custom-medium-select" class="w-full px-4 py-3 rounded-2xl bg-ivory border border-parchment text-sm text-ink focus:outline-none focus:ring-2 focus:ring-roseDust/40">
+                    <option value="deckle">Deckle Cotton Paper (₹850)</option>
+                    <option value="framed">Framed Gold-Leaf Print (₹1,650)</option>
+                    <option value="cards">Wax-Sealed Note Set of 5 (₹980)</option>
+                    <option value="plaque">Minimal Wood Desk Plaque (₹1,290)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Ink Palette -->
+              <div>
+                <p class="block text-xs font-medium text-ink uppercase tracking-wider mb-2.5">Ink &amp; Accent Palette</p>
+                <div class="flex flex-wrap gap-2.5">
+                  <button type="button" data-ink="sumi" class="ink-btn px-3.5 py-2 rounded-full text-xs font-medium border transition bg-ink text-ivory border-ink">Classic Sumi Ink</button>
+                  <button type="button" data-ink="gold" class="ink-btn px-3.5 py-2 rounded-full text-xs font-medium border transition bg-ivory text-ink border-parchment hover:border-gold">Antique Gold</button>
+                  <button type="button" data-ink="rose" class="ink-btn px-3.5 py-2 rounded-full text-xs font-medium border transition bg-ivory text-ink border-parchment hover:border-roseDust">Dusty Rose</button>
+                  <button type="button" data-ink="sage" class="ink-btn px-3.5 py-2 rounded-full text-xs font-medium border transition bg-ivory text-ink border-parchment hover:border-sageDeep">Sage Botanical</button>
+                </div>
+              </div>
+
+              <!-- Wax Seal Toggle -->
+              <label class="flex items-center justify-between gap-4 p-3.5 rounded-2xl bg-cream/70 border border-parchment cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-blushSoft flex items-center justify-center text-roseDust">
+                    <i data-lucide="stamp" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <p class="text-sm font-medium text-ink">Add Botanical Wax Seal &amp; Gift Wrap</p>
+                    <p class="text-xs text-inkMuted">Pressed in blush or ivory wax with satin ribbon</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs font-medium text-inkMuted">+₹120</span>
+                  <input id="custom-wax-checkbox" type="checkbox" class="w-4 h-4 accent-[#2C2220] rounded" />
+                </div>
+              </label>
+
+              <button id="add-custom-btn" type="button" class="w-full py-3.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-ink/90 transition shadow-soft inline-flex items-center justify-center gap-2">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span id="add-custom-label">Add Custom Piece to Bag — ₹850</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story -->
+    <section id="about" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6">
+            <div class="p-3 bg-white rounded-[34px] border border-parchment shadow-soft">
+              <img
+                src="./assets/workshop.jpg"
+                alt="Qalam by Naima studio table with bamboo qalam pens, glass ink bottles, botanical sketches, and warm teacup"
+                class="w-full h-auto aspect-[4/3] object-cover rounded-[26px]"
+              />
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-sageDeep font-medium">Our Story</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">
+              Slow lettering for moments worth keeping
+            </h2>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              Started from a sunlit desk with a single bamboo qalam and a bottle of walnut ink, <strong class="font-medium text-ink">Qalam by Naima</strong> grew out of a love for thoughtful gifting and quiet craftsmanship.
+            </p>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              Every name frame, bookmark, wax-sealed card, and hamper is finished by hand in small batches—combining timeless script traditions with soft modern tones so each piece feels personal the moment you untie the ribbon.
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-4 pt-3">
+              <div class="p-4 rounded-2xl bg-cream/70 border border-parchment">
+                <i data-lucide="leaf" class="w-5 h-5 text-sageDeep mb-2"></i>
+                <p class="text-sm font-medium text-ink">Cotton Paper</p>
+                <p class="text-xs text-inkMuted mt-1">Deckle-edge archival sheets</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream/70 border border-parchment">
+                <i data-lucide="sparkles" class="w-5 h-5 text-gold mb-2"></i>
+                <p class="text-sm font-medium text-ink">Hand-Gilded</p>
+                <p class="text-xs text-inkMuted mt-1">Rich shimmer &amp; sumi inks</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-cream/70 border border-parchment">
+                <i data-lucide="heart-handshake" class="w-5 h-5 text-roseDust mb-2"></i>
+                <p class="text-sm font-medium text-ink">Gift Ready</p>
+                <p class="text-xs text-inkMuted mt-1">Wrapped in tissue &amp; ribbon</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 sm:py-20 bg-cream/60 border-t border-parchment/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-2 mb-10">
+          <p class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Good to Know</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Frequently asked questions</h2>
+        </div>
+        <div id="faq-list" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-ivory pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-gold">
+              <i data-lucide="pen-tool" class="w-4 h-4"></i>
+            </span>
+            <span class="leading-none">
+              <span class="font-serif text-2xl font-semibold">Qalam</span>
+              <span class="font-script text-xl text-blush ml-1">by Naima</span>
+            </span>
+          </div>
+          <p class="text-sm text-ivory/70 max-w-sm leading-relaxed">
+            Calligraphy, hand-painted stationery, custom keepsakes, and cozy gift hampers wrapped with care and shipped pan-India.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs uppercase tracking-[0.18em] text-gold">Explore</p>
+          <ul class="space-y-2 text-sm text-ivory/75">
+            <li><a href="#collections" class="hover:text-ivory transition">Collections</a></li>
+            <li><a href="#shop" class="hover:text-ivory transition">Studio Shop</a></li>
+            <li><a href="#custom-studio" class="hover:text-ivory transition">Custom Studio</a></li>
+            <li><a href="#about" class="hover:text-ivory transition">Our Story</a></li>
+            <li><a href="#faq" class="hover:text-ivory transition">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs uppercase tracking-[0.18em] text-gold">Studio Notes</p>
+          <p class="text-sm text-ivory/70">Get notified when new seasonal hampers and weekend calligraphy workshops open.</p>
+          <form id="newsletter-form" class="flex gap-2">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="Your email address"
+              class="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 text-sm text-ivory placeholder:text-ivory/50 focus:outline-none focus:ring-2 focus:ring-gold/50"
+            />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-gold text-white text-xs font-medium hover:bg-gold/90 transition shrink-0">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/55">
+        <p>&copy; <span id="year">2027</span> Qalam by Naima. All rights reserved.</p>
+        <p>Handcrafted with ink, paper &amp; warmth.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Overlay Backdrop -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]"></div>
+
+  <!-- Wishlist Drawer -->
+  <aside id="wishlist-drawer" class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory shadow-2xl translate-x-full flex flex-col" aria-label="Saved items">
+    <div class="px-6 py-5 border-b border-parchment flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl font-medium text-ink">Saved Keepsakes</h3>
+        <p id="wishlist-count-text" class="text-xs text-inkMuted">0 items saved</p>
+      </div>
+      <button id="close-wishlist-btn" type="button" class="p-2 rounded-full hover:bg-cream text-ink transition" aria-label="Close saved items">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="wishlist-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+  </aside>
+
+  <!-- Shopping Bag Drawer -->
+  <aside id="bag-drawer" class="drawer-panel fixed top-0 right-0 z-50 h-full w-full max-w-md bg-ivory shadow-2xl translate-x-full flex flex-col" aria-label="Shopping bag">
+    <div class="px-6 py-5 border-b border-parchment flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-2xl font-medium text-ink">Your Bag</h3>
+        <p id="bag-count-text" class="text-xs text-inkMuted">0 items</p>
+      </div>
+      <button id="close-bag-btn" type="button" class="p-2 rounded-full hover:bg-cream text-ink transition" aria-label="Close shopping bag">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Free Shipping Meter -->
+    <div class="px-6 py-3 bg-cream/70 border-b border-parchment/80">
+      <p id="shipping-msg" class="text-xs text-inkMuted mb-1.5">Add ₹1,500 more for complimentary gift wrapping &amp; shipping.</p>
+      <div class="h-1.5 rounded-full bg-parchment overflow-hidden">
+        <div id="shipping-bar" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="bag-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div id="bag-footer" class="hidden p-6 border-t border-parchment bg-white/75 space-y-4">
+      <form id="promo-form" class="flex gap-2">
+        <input
+          id="promo-input"
+          type="text"
+          placeholder="Promo code (try QALAM10)"
+          class="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-ivory border border-parchment text-xs text-ink uppercase focus:outline-none focus:ring-2 focus:ring-gold/40"
+        />
+        <button type="submit" class="px-4 py-2 rounded-full bg-cream border border-parchment text-xs font-medium text-ink hover:bg-parchment/70 transition">Apply</button>
+      </form>
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-inkMuted">
+          <span>Subtotal</span>
+          <span id="bag-subtotal">₹0</span>
+        </div>
+        <div id="bag-discount-row" class="hidden flex justify-between text-sageDeep">
+          <span>Discount (QALAM10)</span>
+          <span id="bag-discount">-₹0</span>
+        </div>
+        <div class="flex justify-between text-inkMuted">
+          <span>Shipping</span>
+          <span id="bag-shipping">₹99</span>
+        </div>
+        <div class="flex justify-between font-semibold text-ink pt-2 border-t border-parchment">
+          <span>Total</span>
+          <span id="bag-total">₹0</span>
+        </div>
+      </div>
+      <button id="checkout-btn" type="button" class="w-full py-3.5 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-ink/90 transition shadow-soft">
+        Prepare Order Inquiry
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div id="quickview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-2xl bg-ivory rounded-3xl border border-parchment shadow-2xl overflow-hidden fade-in max-h-[90vh] overflow-y-auto">
+      <button id="close-quickview-btn" type="button" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 border border-parchment flex items-center justify-center text-ink hover:bg-cream transition" aria-label="Close quick view">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="quickview-content"></div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-lg bg-ivory rounded-3xl border border-parchment shadow-2xl p-6 sm:p-8 fade-in max-h-[90vh] overflow-y-auto">
+      <button id="close-checkout-btn" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full hover:bg-cream flex items-center justify-center text-ink transition" aria-label="Close order modal">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="text-center mb-5">
+        <span class="w-12 h-12 rounded-full bg-sage/80 text-sageDeep mx-auto flex items-center justify-center mb-3">
+          <i data-lucide="check" class="w-6 h-6"></i>
+        </span>
+        <h3 class="font-serif text-3xl font-medium text-ink">Order summary ready</h3>
+        <p class="text-xs text-inkMuted mt-1">Copy this note to send via Instagram DM or WhatsApp to confirm your handmade order.</p>
+      </div>
+      <textarea id="order-summary-text" readonly rows="8" class="w-full p-4 rounded-2xl bg-white border border-parchment text-xs text-ink font-mono leading-relaxed focus:outline-none"></textarea>
+      <div class="flex flex-col sm:flex-row gap-3 mt-5">
+        <button id="copy-order-btn" type="button" class="flex-1 py-3 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-ink/90 transition inline-flex items-center justify-center gap-2">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copy Order Note</span>
+        </button>
+        <button id="done-order-btn" type="button" class="px-6 py-3 rounded-full bg-white border border-parchment text-sm font-medium text-ink hover:bg-cream transition">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-5 py-2.5 rounded-full bg-ink text-ivory text-xs font-medium shadow-lift flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-gold"></span>
+      <span id="toast-msg">Added to bag</span>
+    </div>
+  </div>
+
+  <script>
+    const IMG_HERO = "./assets/hero.jpg";
+    const IMG_PRINT = "./assets/framed-print.jpg";
+    const IMG_BOOKMARKS = "./assets/bookmarks.jpg";
+    const IMG_HAMPER = "./assets/hamper.jpg";
+    const IMG_WORKSHOP = "./assets/workshop.jpg";
+
+    const PRODUCTS = [
+      {
+        id: "prod-ayah-frame",
+        title: "Gold-Leaf Calligraphy Frame",
+        category: "Art Prints",
+        price: 1650,
+        badge: "Bestseller",
+        image: IMG_PRINT,
+        description: "Hand-torn 300gsm cotton paper with flowing ink strokes and genuine imitation gold leaf, mounted in a slim brushed-gold frame (A4).",
+        details: ["Size: A4 (21 × 30 cm)", "Archival sumi & gold ink", "Ready to hang or gift"]
+      },
+      {
+        id: "prod-floral-bookmarks",
+        title: "Blush Floral Bookmark Trio",
+        category: "Bookmarks",
+        price: 490,
+        badge: "Cute Pick",
+        image: IMG_BOOKMARKS,
+        description: "Set of three hand-painted watercolor floral bookmarks on deckle-edge cotton paper, topped with brass eyelets and dusty rose silk ribbons.",
+        details: ["Set of 3 unique designs", "300gsm textured cotton paper", "Gift-sleeved in glassine"]
+      },
+      {
+        id: "prod-wax-hamper",
+        title: "Wax-Sealed Stationery Box",
+        category: "Hampers & Gifts",
+        price: 1890,
+        badge: "Gift Ready",
+        image: IMG_HAMPER,
+        description: "A keepsake linen box with handmade deckle envelopes, botanical blush wax seals, a brass stamp, satin ribbon, dried florals, and a blank cotton card.",
+        details: ["10 handmade envelopes", "Brass stamp & wax seal set", "Complimentary note lettering"]
+      },
+      {
+        id: "prod-custom-nikah",
+        title: "Bespoke Name & Date Piece",
+        category: "Calligraphy",
+        price: 1250,
+        badge: "Custom",
+        image: IMG_HERO,
+        description: "Personalized Arabic, Urdu, or English calligraphy crafted with wooden dip pen and shimmering ink — ideal for weddings, anniversaries, or nurseries.",
+        details: ["Custom wording up to 2 lines", "Choice of black, gold, or rose ink", "Sealed in protective flat mailer"]
+      },
+      {
+        id: "prod-intro-workshop",
+        title: "Cozy Dip-Pen Workshop Seat",
+        category: "Workshops",
+        price: 1400,
+        badge: "Limited",
+        image: IMG_WORKSHOP,
+        description: "A relaxed 2-hour live weekend session covering strokes, nib care, and lettering your first quote. Starter practice PDF included.",
+        details: ["2-hour interactive session", "Printable guide sheets included", "Small batch of 12 learners"]
+      },
+      {
+        id: "prod-botanical-print",
+        title: "Minimal Ink & Eucalyptus Print",
+        category: "Art Prints",
+        price: 890,
+        badge: "",
+        image: IMG_PRINT,
+        description: "Soft unframed reproduction of our original gold-leaf ink study printed on warm ivory matte cotton rag stock.",
+        details: ["Unframed A4 print", "Acid-free matte paper", "Ships flat in kraft mailer"]
+      },
+      {
+        id: "prod-envelope-set",
+        title: "Wax-Sealed Love Note Set",
+        category: "Hampers & Gifts",
+        price: 680,
+        badge: "",
+        image: IMG_HAMPER,
+        description: "Five textured cream envelopes with pressed botanical blush wax seals and matching blank folded cards for special messages.",
+        details: ["5 envelopes + 5 cards", "Pre-made peel-and-stick seals", "Tied with soft pink ribbon"]
+      },
+      {
+        id: "prod-custom-bookmark",
+        title: "Lettered Name Bookmark",
+        category: "Calligraphy",
+        price: 320,
+        badge: "Cute Pick",
+        image: IMG_BOOKMARKS,
+        description: "A delicate floral watercolor bookmark finished with your chosen name or short word in antique gold or classic black ink.",
+        details: ["Single custom bookmark", "Silk tassel included", "3-day studio turnaround"]
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: "How long do custom calligraphy orders take?",
+        a: "Most made-to-order pieces and custom hampers take 3–5 studio days to letter, dry, seal, and wrap carefully before shipping."
+      },
+      {
+        q: "Do you ship across India?",
+        a: "Yes! We pack every piece flat in moisture-safe glassine and cushioned kraft mailers and ship pan-India. Orders above ₹1,500 qualify for complimentary wrapping and shipping."
+      },
+      {
+        q: "Can I request Urdu, Arabic, or English lettering?",
+        a: "Absolutely. You can mix scripts on keepsakes or specify your preference in the Custom Studio or quick-view notes before sending your order summary."
+      },
+      {
+        q: "Are the gift boxes ready to hand over directly?",
+        a: "Yes — every hamper arrives lined with cream tissue paper, tied with satin ribbon, and finished with a botanical wax seal and optional handwritten gift tag."
+      },
+      {
+        q: "Do I need prior experience for the calligraphy workshop?",
+        a: "Not at all. The weekend sessions are beginner-friendly and cover holding the dip pen, warm-up strokes, and composing your very first framed quote."
+      }
+    ];
+
+    const MEDIUM_MAP = {
+      deckle: { label: "Deckle Cotton Paper", price: 850, frameClass: "border-transparent bg-ivory" },
+      framed: { label: "Framed Gold-Leaf Print", price: 1650, frameClass: "border-gold/70 bg-white ring-4 ring-goldSoft/60" },
+      cards: { label: "Wax-Sealed Note Set (5)", price: 980, frameClass: "border-blush bg-blushSoft/45" },
+      plaque: { label: "Minimal Wood Plaque", price: 1290, frameClass: "border-[#C7AE91] bg-[#F4ECE1]" }
+    };
+
+    const INK_MAP = {
+      sumi: { label: "Classic Sumi Ink", color: "#2C2220" },
+      gold: { label: "Antique Gold", color: "#B8925A" },
+      rose: { label: "Dusty Rose", color: "#B87A7A" },
+      sage: { label: "Sage Botanical", color: "#526955" }
+    };
+
+    const FREE_SHIPPING_THRESHOLD = 1500;
+    const SHIPPING_FEE = 99;
+
+    const safeLoad = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const safeSave = (key, val) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    };
+
+    const state = {
+      activeCategory: "All",
+      searchQuery: "",
+      sortBy: "featured",
+      wishlist: safeLoad("qalam_wishlist", []),
+      bag: safeLoad("qalam_bag", []),
+      promoApplied: false,
+      custom: {
+        text: "Bismillah & Bloom",
+        script: "English Modern",
+        medium: "deckle",
+        ink: "sumi",
+        wax: false
+      }
+    };
+
+    const formatINR = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-3");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-3");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function saveState() {
+      safeSave("qalam_wishlist", state.wishlist);
+      safeSave("qalam_bag", state.bag);
+    }
+
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter((p) => {
+        const matchCat = state.activeCategory === "All" || p.category === state.activeCategory;
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchQuery = !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+      if (state.sortBy === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+      if (state.sortBy === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const empty = document.getElementById("empty-state");
+      const list = getFilteredProducts();
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = list.map((p) => {
+        const saved = state.wishlist.includes(p.id);
+        return `
+          <article class="group bg-white rounded-3xl border border-parchment/80 overflow-hidden shadow-card hover:shadow-lift transition duration-300 flex flex-col">
+            <div class="relative aspect-[4/5] bg-cream overflow-hidden">
+              <img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-pointer quickview-trigger" data-id="${p.id}" />
+              ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-parchment text-[10px] font-medium uppercase tracking-wider text-ink">${escapeHtml(p.badge)}</span>` : ""}
+              <button type="button" data-wish-id="${p.id}" aria-label="Save ${escapeHtml(p.title)}" class="wish-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm border border-parchment flex items-center justify-center transition ${saved ? "text-roseDust" : "text-inkMuted hover:text-roseDust"}">
+                <i data-lucide="heart" class="w-4 h-4" ${saved ? 'fill="currentColor"' : ""}></i>
+              </button>
+              <button type="button" data-id="${p.id}" class="quickview-trigger absolute bottom-3 left-3 right-3 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-parchment text-xs font-medium text-ink opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition">
+                Quick View
+              </button>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <p class="text-[11px] uppercase tracking-wider text-gold font-medium">${escapeHtml(p.category)}</p>
+              <h3 class="font-serif text-xl font-medium text-ink mt-1 leading-snug">${escapeHtml(p.title)}</h3>
+              <p class="text-xs text-inkMuted mt-1.5 line-clamp-2 flex-1">${escapeHtml(p.description)}</p>
+              <div class="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-parchment/70">
+                <span class="font-serif text-xl font-semibold text-ink">${formatINR(p.price)}</span>
+                <button type="button" data-add-id="${p.id}" class="add-bag-btn px-3.5 py-2 rounded-full bg-ink text-ivory text-xs font-medium hover:bg-ink/90 transition inline-flex items-center gap-1.5">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Add</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      refreshIcons();
+    }
+
+    function updateCategoryButtons() {
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        const active = btn.dataset.category === state.activeCategory;
+        btn.className = active
+          ? "cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-ink text-ivory"
+          : "cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition bg-white border border-parchment text-inkMuted hover:text-ink";
+      });
+    }
+
+    function toggleWishlist(id) {
+      const idx = state.wishlist.indexOf(id);
+      if (idx >= 0) {
+        state.wishlist.splice(idx, 1);
+        showToast("Removed from saved keepsakes");
+      } else {
+        state.wishlist.push(id);
+        showToast("Saved to your keepsakes");
+      }
+      saveState();
+      renderProducts();
+      renderWishlist();
+    }
+
+    function addToBag(item) {
+      const existing = state.bag.find((i) => i.key === item.key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ ...item, qty: 1 });
+      }
+      saveState();
+      renderBag();
+      showToast(`${item.title} added to bag`);
+    }
+
+    function renderWishlist() {
+      const badge = document.getElementById("wishlist-badge");
+      const countText = document.getElementById("wishlist-count-text");
+      const container = document.getElementById("wishlist-items");
+      const count = state.wishlist.length;
+
+      badge.textContent = count;
+      badge.classList.toggle("hidden", count === 0);
+      countText.textContent = `${count} ${count === 1 ? "item" : "items"} saved`;
+
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <p class="font-serif text-2xl text-ink mb-2">No saved items yet</p>
+            <p class="text-xs text-inkMuted">Tap the heart on any piece to keep it here for later.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map((id) => {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return "";
+        return `
+          <div class="flex gap-3.5 p-3 rounded-2xl bg-white border border-parchment shadow-sm">
+            <img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-20 h-24 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0 flex flex-col">
+              <p class="font-serif text-lg font-medium text-ink truncate">${escapeHtml(p.title)}</p>
+              <p class="text-xs text-inkMuted">${formatINR(p.price)}</p>
+              <div class="flex items-center gap-2 mt-auto pt-2">
+                <button type="button" data-move-id="${p.id}" class="wish-move-btn px-3 py-1.5 rounded-full bg-ink text-ivory text-[11px] font-medium hover:bg-ink/90 transition">Add to Bag</button>
+                <button type="button" data-wish-remove="${p.id}" class="wish-remove-btn text-[11px] text-inkMuted hover:text-roseDust transition px-2 py-1">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getBagTotals() {
+      const subtotal = state.bag.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const discount = state.promoApplied ? Math.round(subtotal * 0.1) : 0;
+      const afterDiscount = subtotal - discount;
+      const shipping = subtotal === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const total = afterDiscount + shipping;
+      return { subtotal, discount, afterDiscount, shipping, total };
+    }
+
+    function renderBag() {
+      const totalQty = state.bag.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("bag-badge").textContent = totalQty;
+      document.getElementById("bag-count-text").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"}`;
+
+      const container = document.getElementById("bag-items");
+      const footer = document.getElementById("bag-footer");
+      const { subtotal, discount, afterDiscount, shipping, total } = getBagTotals();
+
+      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount);
+      const pct = Math.min(100, Math.round((afterDiscount / FREE_SHIPPING_THRESHOLD) * 100));
+      document.getElementById("shipping-bar").style.width = pct + "%";
+      document.getElementById("shipping-msg").textContent =
+        subtotal === 0
+          ? "Add ₹1,500 more for complimentary gift wrapping & shipping."
+          : remaining === 0
+          ? "Unlocked: Complimentary gift wrapping & pan-India shipping!"
+          : `Add ${formatINR(remaining)} more for complimentary wrapping & shipping.`;
+
+      if (state.bag.length === 0) {
+        footer.classList.add("hidden");
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <p class="font-serif text-2xl text-ink mb-2">Your bag is empty</p>
+            <p class="text-xs text-inkMuted">Explore our keepsakes or personalize a piece in the Custom Studio.</p>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      container.innerHTML = state.bag.map((item) => `
+        <div class="flex gap-3.5 p-3 rounded-2xl bg-white border border-parchment shadow-sm">
+          <img src="${item.image}" alt="${escapeHtml(item.title)}" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-serif text-lg font-medium text-ink leading-tight">${escapeHtml(item.title)}</p>
+              <button type="button" data-bag-remove="${escapeHtml(item.key)}" class="bag-remove-btn text-inkMuted hover:text-roseDust transition" aria-label="Remove item">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            ${item.note ? `<p class="text-[11px] text-inkMuted mt-0.5 truncate">${escapeHtml(item.note)}</p>` : ""}
+            <div class="flex items-center justify-between mt-3">
+              <div class="inline-flex items-center rounded-full border border-parchment bg-ivory">
+                <button type="button" data-bag-dec="${escapeHtml(item.key)}" class="bag-dec-btn w-7 h-7 flex items-center justify-center text-ink hover:bg-cream rounded-l-full transition">-</button>
+                <span class="px-2.5 text-xs font-medium text-ink">${item.qty}</span>
+                <button type="button" data-bag-inc="${escapeHtml(item.key)}" class="bag-inc-btn w-7 h-7 flex items-center justify-center text-ink hover:bg-cream rounded-r-full transition">+</button>
+              </div>
+              <span class="text-sm font-semibold text-ink">${formatINR(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("bag-subtotal").textContent = formatINR(subtotal);
+      document.getElementById("bag-discount-row").classList.toggle("hidden", !state.promoApplied);
+      document.getElementById("bag-discount").textContent = `-${formatINR(discount)}`;
+      document.getElementById("bag-shipping").textContent = shipping === 0 ? "Free" : formatINR(shipping);
+      document.getElementById("bag-total").textContent = formatINR(total);
+      refreshIcons();
+    }
+
+    function openDrawer(drawerId) {
+      document.getElementById("drawer-backdrop").classList.remove("hidden");
+      document.getElementById(drawerId).classList.remove("translate-x-full");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeAllOverlays() {
+      document.getElementById("drawer-backdrop").classList.add("hidden");
+      document.getElementById("wishlist-drawer").classList.add("translate-x-full");
+      document.getElementById("bag-drawer").classList.add("translate-x-full");
+      document.getElementById("quickview-modal").classList.add("hidden");
+      document.getElementById("checkout-modal").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      const content = document.getElementById("quickview-content");
+      content.innerHTML = `
+        <div class="grid sm:grid-cols-2">
+          <div class="aspect-[4/5] sm:aspect-auto bg-cream">
+            <img src="${p.image}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-medium">${escapeHtml(p.category)}</p>
+              <h3 class="font-serif text-3xl font-medium text-ink mt-1 leading-tight">${escapeHtml(p.title)}</h3>
+              <p class="font-serif text-2xl font-semibold text-ink mt-2">${formatINR(p.price)}</p>
+            </div>
+            <p class="text-sm text-inkMuted leading-relaxed">${escapeHtml(p.description)}</p>
+            <ul class="space-y-1.5 text-xs text-inkMuted">
+              ${p.details.map((d) => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-roseDust"></span>${escapeHtml(d)}</li>`).join("")}
+            </ul>
+            <div>
+              <label for="qv-note" class="block text-[11px] uppercase tracking-wider text-ink font-medium mb-1.5">Optional note / name</label>
+              <input id="qv-note" type="text" maxlength="60" placeholder="E.g., Gift tag for Aisha..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-parchment text-xs text-ink focus:outline-none focus:ring-2 focus:ring-roseDust/40" />
+            </div>
+            <button id="qv-add-btn" type="button" class="mt-auto w-full py-3 rounded-full bg-ink text-ivory text-sm font-medium hover:bg-ink/90 transition">
+              Add to Bag — ${formatINR(p.price)}
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById("drawer-backdrop").classList.remove("hidden");
+      document.getElementById("quickview-modal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+
+      document.getElementById("qv-add-btn").addEventListener("click", () => {
+        const note = document.getElementById("qv-note").value.trim();
+        addToBag({
+          key: note ? `${p.id}-${note}` : p.id,
+          id: p.id,
+          title: p.title,
+          price: p.price,
+          image: p.image,
+          note
+        });
+        closeAllOverlays();
+      });
+    }
+
+    function updateCustomPreview() {
+      const { text, script, medium, ink, wax } = state.custom;
+      const med = MEDIUM_MAP[medium];
+      const inkInfo = INK_MAP[ink];
+      const price = med.price + (wax ? 120 : 0);
+
+      const card = document.getElementById("preview-card");
+      card.className = `deckle-preview relative rounded-2xl p-8 sm:p-10 min-h-[300px] flex flex-col items-center justify-center text-center transition-all duration-300 border-2 ${med.frameClass}`;
+
+      const textEl = document.getElementById("preview-text");
+      textEl.textContent = text.trim() || "Your words here";
+      textEl.style.color = inkInfo.color;
+      textEl.className = script === "Copperplate Serif"
+        ? "font-serif italic text-4xl sm:text-5xl break-words max-w-full leading-snug"
+        : "font-script text-4xl sm:text-5xl break-words max-w-full leading-snug";
+
+      document.getElementById("preview-frame-tag").textContent = med.label;
+      document.getElementById("preview-script-label").textContent = script;
+      document.getElementById("preview-wax-seal").classList.toggle("hidden", !wax);
+      document.getElementById("preview-price").textContent = formatINR(price);
+      document.getElementById("add-custom-label").textContent = `Add Custom Piece to Bag — ${formatINR(price)}`;
+
+      document.querySelectorAll(".ink-btn").forEach((btn) => {
+        const active = btn.dataset.ink === ink;
+        btn.className = active
+          ? "ink-btn px-3.5 py-2 rounded-full text-xs font-medium border transition bg-ink text-ivory border-ink"
+          : "ink-btn px-3.5 py-2 rounded-full text-xs font-medium border transition bg-ivory text-ink border-parchment hover:border-gold";
+      });
+    }
+
+    function renderFaq() {
+      const container = document.getElementById("faq-list");
+      container.innerHTML = FAQS.map((f, idx) => `
+        <div class="bg-white rounded-2xl border border-parchment overflow-hidden shadow-sm">
+          <button type="button" data-faq="${idx}" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-cream/40 transition">
+            <span class="font-serif text-xl font-medium text-ink">${escapeHtml(f.q)}</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-inkMuted shrink-0 transition-transform duration-200" id="faq-icon-${idx}"></i>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-5 pb-4 text-sm text-inkMuted leading-relaxed border-t border-parchment/50 pt-3">
+            ${escapeHtml(f.a)}
+          </div>
+        </div>
+      `).join("");
+      refreshIcons();
+    }
+
+    function bindEvents() {
+      // Mobile menu
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((a) => {
+        a.addEventListener("click", () => document.getElementById("mobile-menu").classList.add("hidden"));
+      });
+
+      // Collection cards
+      document.querySelectorAll(".collection-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          state.activeCategory = card.dataset.collection;
+          updateCategoryButtons();
+          renderProducts();
+          document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Category pills
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeCategory = btn.dataset.category;
+          updateCategoryButtons();
+          renderProducts();
+        });
+      });
+
+      // Search & Sort
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("sort-select").addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.activeCategory = "All";
+        state.searchQuery = "";
+        document.getElementById("search-input").value = "";
+        updateCategoryButtons();
+        renderProducts();
+      });
+
+      // Product grid delegation
+      document.getElementById("product-grid").addEventListener("click", (e) => {
+        const wishBtn = e.target.closest(".wish-btn");
+        if (wishBtn) { toggleWishlist(wishBtn.dataset.wishId); return; }
+        const addBtn = e.target.closest(".add-bag-btn");
+        if (addBtn) {
+          const p = PRODUCTS.find((x) => x.id === addBtn.dataset.addId);
+          if (p) addToBag({ key: p.id, id: p.id, title: p.title, price: p.price, image: p.image, note: "" });
+          return;
+        }
+        const qv = e.target.closest(".quickview-trigger");
+        if (qv) { openQuickView(qv.dataset.id); }
+      });
+
+      // Custom Studio
+      document.getElementById("custom-text-input").addEventListener("input", (e) => {
+        state.custom.text = e.target.value;
+        updateCustomPreview();
+      });
+      document.getElementById("custom-script-select").addEventListener("change", (e) => {
+        state.custom.script = e.target.value;
+        updateCustomPreview();
+      });
+      document.getElementById("custom-medium-select").addEventListener("change", (e) => {
+        state.custom.medium = e.target.value;
+        updateCustomPreview();
+      });
+      document.querySelectorAll(".ink-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.custom.ink = btn.dataset.ink;
+          updateCustomPreview();
+        });
+      });
+      document.getElementById("custom-wax-checkbox").addEventListener("change", (e) => {
+        state.custom.wax = e.target.checked;
+        updateCustomPreview();
+      });
+      document.getElementById("add-custom-btn").addEventListener("click", () => {
+        const text = state.custom.text.trim() || "Custom Keepsake";
+        const med = MEDIUM_MAP[state.custom.medium];
+        const inkInfo = INK_MAP[state.custom.ink];
+        const price = med.price + (state.custom.wax ? 120 : 0);
+        const note = `${state.custom.script} • ${inkInfo.label}${state.custom.wax ? " • Wax Seal" : ""} • "${text}"`;
+        addToBag({
+          key: `custom-${state.custom.medium}-${state.custom.script}-${state.custom.ink}-${state.custom.wax}-${text}`,
+          id: "custom",
+          title: `Custom ${med.label}`,
+          price,
+          image: state.custom.medium === "framed" ? IMG_PRINT : state.custom.medium === "cards" ? IMG_HAMPER : IMG_HERO,
+          note
+        });
+        openDrawer("bag-drawer");
+      });
+
+      // Drawers
+      document.getElementById("open-wishlist-btn").addEventListener("click", () => openDrawer("wishlist-drawer"));
+      document.getElementById("close-wishlist-btn").addEventListener("click", closeAllOverlays);
+      document.getElementById("open-bag-btn").addEventListener("click", () => openDrawer("bag-drawer"));
+      document.getElementById("close-bag-btn").addEventListener("click", closeAllOverlays);
+      document.getElementById("close-quickview-btn").addEventListener("click", closeAllOverlays);
+      document.getElementById("close-checkout-btn").addEventListener("click", closeAllOverlays);
+      document.getElementById("done-order-btn").addEventListener("click", closeAllOverlays);
+      document.getElementById("drawer-backdrop").addEventListener("click", closeAllOverlays);
+
+      // Wishlist drawer actions
+      document.getElementById("wishlist-items").addEventListener("click", (e) => {
+        const moveBtn = e.target.closest(".wish-move-btn");
+        if (moveBtn) {
+          const p = PRODUCTS.find((x) => x.id === moveBtn.dataset.moveId);
+          if (p) addToBag({ key: p.id, id: p.id, title: p.title, price: p.price, image: p.image, note: "" });
+          return;
+        }
+        const remBtn = e.target.closest(".wish-remove-btn");
+        if (remBtn) toggleWishlist(remBtn.dataset.wishRemove);
+      });
+
+      // Bag drawer actions
+      document.getElementById("bag-items").addEventListener("click", (e) => {
+        const inc = e.target.closest(".bag-inc-btn");
+        const dec = e.target.closest(".bag-dec-btn");
+        const rem = e.target.closest(".bag-remove-btn");
+        if (inc) {
+          const item = state.bag.find((i) => i.key === inc.dataset.bagInc);
+          if (item) { item.qty += 1; saveState(); renderBag(); }
+        } else if (dec) {
+          const idx = state.bag.findIndex((i) => i.key === dec.dataset.bagDec);
+          if (idx >= 0) {
+            state.bag[idx].qty -= 1;
+            if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+            saveState(); renderBag();
+          }
+        } else if (rem) {
+          state.bag = state.bag.filter((i) => i.key !== rem.dataset.bagRemove);
+          saveState(); renderBag();
+        }
+      });
+
+      // Promo code
+      document.getElementById("promo-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = document.getElementById("promo-input").value.trim().toUpperCase();
+        if (code === "QALAM10") {
+          state.promoApplied = true;
+          renderBag();
+          showToast("Promo QALAM10 applied (10% off)");
+        } else {
+          state.promoApplied = false;
+          renderBag();
+          showToast("Try code QALAM10 for 10% off");
+        }
+      });
+
+      // Checkout inquiry modal
+      document.getElementById("checkout-btn").addEventListener("click", () => {
+        const { subtotal, discount, shipping, total } = getBagTotals();
+        const lines = [
+          "Salam Naima! I'd like to order from Qalam by Naima:",
+          "",
+          ...state.bag.map((i, idx) => `${idx + 1}. ${i.title} × ${i.qty} — ${formatINR(i.price * i.qty)}${i.note ? `\n   Note: ${i.note}` : ""}`),
+          "",
+          `Subtotal: ${formatINR(subtotal)}`,
+          state.promoApplied ? `Discount (QALAM10): -${formatINR(discount)}` : null,
+          `Shipping: ${shipping === 0 ? "Free" : formatINR(shipping)}`,
+          `Total: ${formatINR(total)}`
+        ].filter((l) => l !== null);
+        document.getElementById("order-summary-text").value = lines.join("\n");
+        document.getElementById("bag-drawer").classList.add("translate-x-full");
+        document.getElementById("checkout-modal").classList.remove("hidden");
+      });
+
+      document.getElementById("copy-order-btn").addEventListener("click", async () => {
+        const ta = document.getElementById("order-summary-text");
+        try {
+          await navigator.clipboard.writeText(ta.value);
+          showToast("Order note copied!");
+        } catch {
+          ta.select();
+          document.execCommand("copy");
+          showToast("Order note copied!");
+        }
+      });
+
+      // FAQ Accordion
+      document.getElementById("faq-list").addEventListener("click", (e) => {
+        const btn = e.target.closest(".faq-btn");
+        if (!btn) return;
+        const idx = btn.dataset.faq;
+        const body = document.getElementById(`faq-body-${idx}`);
+        const icon = document.getElementById(`faq-icon-${idx}`);
+        const opening = body.classList.contains("hidden");
+        body.classList.toggle("hidden", !opening);
+        icon.style.transform = opening ? "rotate(180deg)" : "rotate(0deg)";
+      });
+
+      // Newsletter
+      document.getElementById("newsletter-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("newsletter-email");
+        if (input.value.trim()) {
+          showToast("Welcome to the Qalam studio notes!");
+          input.value = "";
+        }
+      });
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderWishlist();
+    renderBag();
+    updateCustomPreview();
+    renderFaq();
+    bindEvents();
+    refreshIcons();
+  </script>
+</body>
+</html>
